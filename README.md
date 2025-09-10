@@ -1,4 +1,4 @@
-# manim.nvim
+# manim-runner.nvim
 
 A Neovim plugin to run and preview [manim](https://github.com/3b1b/manim) scenes directly from the editor.
 
