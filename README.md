@@ -13,7 +13,7 @@ A Neovim plugin to run and preview [manim](https://github.com/3b1b/manim) scenes
 
 ```lua
 return {
-    "ahmeds0s/manim.nvim",
+    "ahmeds0s/manim_runner.nvim",
     dependencies = {
         "nvim-treesitter/nvim-treesitter",
         "akinsho/toggleterm.nvim",
@@ -27,5 +27,5 @@ return {
             desc = "Render manim scene under cursor",
         },
     },
-},
+}
 
