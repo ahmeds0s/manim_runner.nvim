@@ -2,6 +2,7 @@ local M = {}
 
 local ts_utils = require("nvim-treesitter.ts_utils")
 local Terminal = require("toggleterm.terminal").Terminal
+M.project_root = nil
 
 local function get_manim_root(file_path)
 	-- Start at the directory of the file
@@ -17,6 +18,8 @@ local function get_manim_root(file_path)
 	if #cfg == 0 then
 		return nil
 	end
+
+	vim.notify("manim root dir detected")
 
 	-- Return the directory containing manim.cfg
 	return vim.fn.fnamemodify(cfg[1], ":h")
@@ -38,17 +41,27 @@ local function get_scene_under_cursor()
 end
 
 function M.render_scene()
+	if vim.bo.modified then
+		vim.cmd("write")
+		vim.notify("Saved current file", vim.log.levels.INFO)
+	end
+
 	local scene_name = get_scene_under_cursor()
 	if scene_name then
 		local file_path = vim.fn.expand("%:p")
 		local file_name = vim.fn.expand("%:t:r")
+		local project_root
+		if M.project_root == nil then
+			project_root = get_manim_root(file_path)
+			M.project_root = project_root
+		else
+			project_root = M.project_root
+		end
 
-		local project_root = get_manim_root(file_path)
 		if not project_root then
 			vim.notify("Could not find manim.cfg", vim.log.levels.WARN)
 			return
 		end
-		local dir_name = vim.fn.expand("%:p:h")
 
 		local video_path = string.format("%s/media/videos/%s/480p15/%s.mp4", project_root, file_name, scene_name)
 
